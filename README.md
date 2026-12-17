@@ -12,10 +12,12 @@ Add an entry to the `demos` array in [`demos.js`](./demos.js):
   description: "What it shows.",
   url: "https://example.com/my-demo",
   tags: ["3D", "Layers"],
-  image: "thumbnails/my-demo.png", // optional
+  image: "images/my-demo.png",     // optional, 16:9 recommended
   icon: "map",                     // optional, used when no image
 }
 ```
+
+Thumbnails go in the [`images/`](./images) folder and are deployed together with the page.
 
 ## Deployment
 

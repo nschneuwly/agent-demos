@@ -4,16 +4,18 @@
 //   description  – short summary shown under the heading
 //   url          – link opened by the "Open demo" button (required)
 //   tags         – topics used for the chip filter, e.g. ["3D", "Layers"]
-//   image        – optional thumbnail URL; omit to show an icon placeholder
+//   image        – optional thumbnail; put files in /images and reference them
+//                  as "images/my-demo.png" (16:9 recommended, e.g. 640×360).
+//                  Omit to show an icon placeholder.
 //   icon         – Calcite icon name for the placeholder (default: "map")
 //                  https://developers.arcgis.com/calcite-design-system/icons/
 
 const demos = [
   {
-    title: "Your first demo",
-    description: "Replace this entry in demos.js with a link to one of your demos.",
-    url: "https://developers.arcgis.com/javascript/latest/sample-code/",
-    tags: ["Getting started"],
-    icon: "map",
+    title: "Zonenplan KI",
+    description: "KI-gestützte Abfrage und Visualisierung von Zonenplan-Daten in einer ArcGIS-Webanwendung.",
+    url: "https://lively-plant-0557a6703.7.azurestaticapps.net/",
+    tags: ["AI", "Zonenplan"],
+    image: "images/ZonenplanKI.png",
   },
 ];
