@@ -15,14 +15,21 @@ const demos = [
     title: "Zonenplan KI",
     description: "KI-gestützte Abfrage und Visualisierung von Zonenplan-Daten in einer ArcGIS-Webanwendung.",
     url: "https://lively-plant-0557a6703.7.azurestaticapps.net/",
-    tags: ["AI", "Zonenplan"],
+    tags: ["AI", "Zonenplan", "SDK"],
     image: "images/ZonenplanKI.png",
   },
   {
     title: "ArcGIS Knowledge Agent",
     description: "KI-Assistent für Fragen an einen ArcGIS Knowledge Graph, am Beispiel der VBZ-Tramlinien in Zürich.",
     url: "https://nschneuwly.github.io/knowledge-agent/",
-    tags: ["AI", "Knowledge Graph"],
+    tags: ["AI", "Knowledge Graph", "SDK"],
     image: "images/KnowledgeAgent.png",
+  },
+  {
+    title: "Landwerte Kanton Luzern",
+    description: "KI-Assistent zur interaktiven Erkundung der Landwerte im Kanton Luzern.",
+    url: "https://esrich.maps.arcgis.com/apps/instant/dataexplorer/index.html?appid=e27f071db754482aa2e9d6b58fb61d13",
+    tags: ["AI", "Instant App"],
+    image: "images/LandwerteKantonLuzern.png",
   },
 ];

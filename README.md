@@ -1,6 +1,6 @@
 # ArcGIS Agent Demos
 
-Overview page for ArcGIS Maps SDK for JavaScript demos, built with [Calcite Design System](https://developers.arcgis.com/calcite-design-system/).
+Overview page for AI application demos across ArcGIS, built with [Calcite Design System](https://developers.arcgis.com/calcite-design-system/).
 
 ## Adding a demo
 
