@@ -18,4 +18,11 @@ const demos = [
     tags: ["AI", "Zonenplan"],
     image: "images/ZonenplanKI.png",
   },
+  {
+    title: "ArcGIS Knowledge Agent",
+    description: "KI-Assistent für Fragen an einen ArcGIS Knowledge Graph, am Beispiel der VBZ-Tramlinien in Zürich.",
+    url: "https://nschneuwly.github.io/knowledge-agent/",
+    tags: ["AI", "Knowledge Graph"],
+    image: "images/KnowledgeAgent.png",
+  },
 ];
