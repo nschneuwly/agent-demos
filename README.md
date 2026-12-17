@@ -22,4 +22,5 @@ Thumbnails go in the [`images/`](./images) folder and are deployed together with
 ## Deployment
 
 Pushes to `main` are deployed to GitHub Pages by [`.github/workflows/deploy-pages.yml`](./.github/workflows/deploy-pages.yml).
+The workflow replaces the `__BUILD__` placeholder in `index.html` with the commit SHA so browsers always fetch the latest `demos.js`.
 In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions** once.
