@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ArcGIS Demos | Overview</title>
+    <meta name="description" content="Overview of ArcGIS Maps SDK for JavaScript demos and samples." />
+
+    <script type="module" src="https://js.arcgis.com/calcite-components/5.2"></script>
+
+    <style>
+      :root {
+        --page-max-width: 1200px;
+        --hero-bg-start: #0b2a46;
+        --hero-bg-end: #003a70;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        font-family: var(--calcite-font-family);
+        color: var(--calcite-color-text-1);
+        background: var(--calcite-color-background);
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      .container {
+        max-width: var(--page-max-width);
+        margin: 0 auto;
+        padding: 0 var(--calcite-spacing-xl);
+        box-sizing: border-box;
+      }
+
+      /* ---------- Navigation ---------- */
+      calcite-navigation {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        border-bottom: 1px solid var(--calcite-color-border-3);
+      }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        color: #fff;
+        background:
+          radial-gradient(1200px 500px at 85% -10%, rgba(0, 169, 230, 0.35), transparent 60%),
+          radial-gradient(800px 400px at 10% 110%, rgba(0, 122, 194, 0.35), transparent 60%),
+          linear-gradient(135deg, var(--hero-bg-start), var(--hero-bg-end));
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), transparent);
+        pointer-events: none;
+      }
+
+      .hero .container {
+        position: relative;
+        z-index: 1;
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        gap: var(--calcite-spacing-xxl);
+        align-items: center;
+      }
+
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--calcite-spacing-sm);
+        font-size: var(--calcite-font-size--1);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        opacity: 0.85;
+        margin-bottom: var(--calcite-spacing-md);
+      }
+
+      .hero h1 {
+        margin: 0 0 var(--calcite-spacing-md);
+        font-size: clamp(2rem, 4vw, 3.25rem);
+        font-weight: var(--calcite-font-weight-medium);
+        line-height: 1.1;
+      }
+
+      .hero p {
+        margin: 0 0 var(--calcite-spacing-xl);
+        font-size: var(--calcite-font-size-1);
+        line-height: 1.6;
+        max-width: 60ch;
+        opacity: 0.9;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--calcite-spacing-md);
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--calcite-spacing-md);
+      }
+
+      .stat {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        backdrop-filter: blur(6px);
+        border-radius: var(--calcite-corner-radius-round);
+        padding: var(--calcite-spacing-lg);
+      }
+
+      .stat-value {
+        font-size: var(--calcite-font-size-3);
+        font-weight: var(--calcite-font-weight-medium);
+      }
+
+      .stat-label {
+        font-size: var(--calcite-font-size--1);
+        opacity: 0.8;
+        margin-top: var(--calcite-spacing-xxs);
+      }
+
+      /* ---------- Sections ---------- */
+      .section {
+        padding: var(--calcite-spacing-xxl) 0;
+      }
+
+      .section-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--calcite-spacing-md);
+        margin-bottom: var(--calcite-spacing-xl);
+      }
+
+      .section-header h2 {
+        margin: 0 0 var(--calcite-spacing-xs);
+        font-size: var(--calcite-font-size-4);
+        font-weight: var(--calcite-font-weight-medium);
+      }
+
+      .section-header p {
+        margin: 0;
+        color: var(--calcite-color-text-3);
+      }
+
+      .section-tools {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--calcite-spacing-md);
+        min-width: min(100%, 320px);
+      }
+
+      .section-tools calcite-filter {
+        flex: 1 1 260px;
+      }
+
+      /* ---------- Card grid ---------- */
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: var(--calcite-spacing-xl);
+      }
+
+      calcite-card {
+        height: 100%;
+      }
+
+      .card-thumbnail {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: var(--calcite-color-foreground-2);
+      }
+
+      .card-thumbnail--placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--calcite-color-text-3);
+        background: linear-gradient(135deg, var(--calcite-color-foreground-2), var(--calcite-color-foreground-3));
+      }
+
+      .card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--calcite-spacing-xs);
+      }
+
+      .empty-state {
+        grid-column: 1 / -1;
+        padding: var(--calcite-spacing-xxl) 0;
+        text-align: center;
+        color: var(--calcite-color-text-3);
+      }
+
+      /* ---------- Resources ---------- */
+      .resources {
+        background: var(--calcite-color-foreground-1);
+        border-top: 1px solid var(--calcite-color-border-3);
+        border-bottom: 1px solid var(--calcite-color-border-3);
+      }
+
+      .resource-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--calcite-spacing-lg);
+      }
+
+      .resource {
+        display: flex;
+        gap: var(--calcite-spacing-md);
+        padding: var(--calcite-spacing-lg);
+        border: 1px solid var(--calcite-color-border-2);
+        border-radius: var(--calcite-corner-radius-round);
+        background: var(--calcite-color-foreground-1);
+        text-decoration: none;
+        color: inherit;
+        transition: border-color 150ms, box-shadow 150ms, transform 150ms;
+      }
+
+      .resource:hover {
+        border-color: var(--calcite-color-brand);
+        box-shadow: var(--calcite-shadow-sm);
+        transform: translateY(-2px);
+      }
+
+      .resource calcite-icon {
+        color: var(--calcite-color-brand);
+        flex-shrink: 0;
+      }
+
+      .resource-title {
+        font-weight: var(--calcite-font-weight-medium);
+        margin-bottom: var(--calcite-spacing-xxs);
+      }
+
+      .resource-desc {
+        font-size: var(--calcite-font-size--1);
+        color: var(--calcite-color-text-3);
+      }
+
+      /* ---------- Footer ---------- */
+      footer {
+        padding: var(--calcite-spacing-xl) 0;
+        color: var(--calcite-color-text-3);
+        font-size: var(--calcite-font-size--1);
+      }
+
+      footer .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--calcite-spacing-md);
+      }
+
+      footer a {
+        color: var(--calcite-color-text-link);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 860px) {
+        .resource-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero .container {
+          grid-template-columns: 1fr;
+          padding-top: 3.5rem;
+          padding-bottom: 3.5rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="calcite-mode-auto">
+    <calcite-navigation slot="header">
+      <calcite-navigation-logo
+        slot="logo"
+        heading="ArcGIS Demos"
+        description="Maps SDK for JavaScript"
+        icon="map"
+        href="#"
+      ></calcite-navigation-logo>
+
+      <calcite-menu slot="content-end" label="Site navigation">
+        <calcite-menu-item text="Demos" icon-start="apps" href="#demos" active></calcite-menu-item>
+        <calcite-menu-item text="Resources" icon-start="book" href="#resources"></calcite-menu-item>
+        <calcite-menu-item
+          text="SDK Docs"
+          icon-start="launch"
+          href="https://developers.arcgis.com/javascript/latest/"
+          target="_blank"
+          rel="noopener"
+        ></calcite-menu-item>
+        <calcite-menu-item
+          text="GitHub"
+          icon-start="code-branch"
+          href="https://github.com/nschneuwly/agent-demos"
+          target="_blank"
+          rel="noopener"
+        ></calcite-menu-item>
+      </calcite-menu>
+
+      <calcite-action
+        slot="navigation-action"
+        id="mode-toggle"
+        icon="brightness"
+        text="Toggle dark mode"
+        text-enabled
+      ></calcite-action>
+    </calcite-navigation>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div>
+            <div class="hero-eyebrow">
+              <calcite-icon icon="code" scale="s"></calcite-icon>
+              <span>Demo collection</span>
+            </div>
+            <h1>Build interactive mapping experiences</h1>
+            <p>
+              A curated set of demos built with the ArcGIS Maps SDK for JavaScript and Calcite Design System. Explore
+              patterns for maps, layers, widgets, and analysis — each one ready to open, inspect, and reuse.
+            </p>
+            <div class="hero-actions">
+              <calcite-button href="#demos" icon-end="arrow-right" scale="l" appearance="solid" kind="inverse">
+                Browse demos
+              </calcite-button>
+              <calcite-button
+                href="https://developers.arcgis.com/javascript/latest/"
+                target="_blank"
+                rel="noopener"
+                icon-end="launch"
+                scale="l"
+                appearance="outline"
+                kind="inverse"
+              >
+                SDK documentation
+              </calcite-button>
+            </div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-value" id="stat-demos">0</div>
+              <div class="stat-label">Demos</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" id="stat-tags">0</div>
+              <div class="stat-label">Topics</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">5.2</div>
+              <div class="stat-label">Calcite components</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value">Latest</div>
+              <div class="stat-label">ArcGIS Maps SDK for JS</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="demos">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Demos</h2>
+              <p>Browse all demos or filter by name, description, or topic.</p>
+            </div>
+            <div class="section-tools">
+              <calcite-filter id="demo-filter" placeholder="Filter demos…" scale="m"></calcite-filter>
+              <calcite-chip-group id="tag-filter" label="Filter by topic" selection-mode="single-persist" scale="s">
+                <calcite-chip value="" selected>All</calcite-chip>
+              </calcite-chip-group>
+            </div>
+          </div>
+
+          <div class="card-grid" id="demo-grid"></div>
+        </div>
+      </section>
+
+      <section class="section resources" id="resources">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2>Resources</h2>
+              <p>Official documentation and tools used across these demos.</p>
+            </div>
+          </div>
+
+          <div class="resource-grid">
+            <a class="resource" href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">
+              <calcite-icon icon="book" scale="m"></calcite-icon>
+              <div>
+                <div class="resource-title">ArcGIS Maps SDK for JavaScript</div>
+                <div class="resource-desc">Guides, tutorials, and the full API reference.</div>
+              </div>
+            </a>
+            <a class="resource" href="https://developers.arcgis.com/javascript/latest/sample-code/" target="_blank" rel="noopener">
+              <calcite-icon icon="code" scale="m"></calcite-icon>
+              <div>
+                <div class="resource-title">Sample code</div>
+                <div class="resource-desc">Hundreds of live samples from Esri.</div>
+              </div>
+            </a>
+            <a class="resource" href="https://developers.arcgis.com/calcite-design-system/" target="_blank" rel="noopener">
+              <calcite-icon icon="palette" scale="m"></calcite-icon>
+              <div>
+                <div class="resource-title">Calcite Design System</div>
+                <div class="resource-desc">Components, icons, and design tokens.</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <span>© <span id="year"></span> ArcGIS Demos · Built with Calcite Design System</span>
+        <span>
+          <a href="https://developers.arcgis.com/javascript/latest/" target="_blank" rel="noopener">SDK Docs</a>
+          ·
+          <a href="https://developers.arcgis.com/calcite-design-system/" target="_blank" rel="noopener">Calcite</a>
+          ·
+          <a href="https://github.com/nschneuwly/agent-demos" target="_blank" rel="noopener">GitHub</a>
+        </span>
+      </div>
+    </footer>
+
+    <script src="demos.js"></script>
+    <script>
+      const grid = document.getElementById("demo-grid");
+      const filter = document.getElementById("demo-filter");
+      const tagFilter = document.getElementById("tag-filter");
+      const modeToggle = document.getElementById("mode-toggle");
+
+      let activeTag = "";
+      let query = "";
+
+      function allTags() {
+        return [...new Set(demos.flatMap((d) => d.tags ?? []))].sort();
+      }
+
+      function matches(demo) {
+        const q = query.trim().toLowerCase();
+        const text = [demo.title, demo.description, ...(demo.tags ?? [])].join(" ").toLowerCase();
+        const queryOk = !q || text.includes(q);
+        const tagOk = !activeTag || (demo.tags ?? []).includes(activeTag);
+        return queryOk && tagOk;
+      }
+
+      function thumbnail(demo) {
+        if (demo.image) {
+          return `<img slot="thumbnail" class="card-thumbnail" src="${demo.image}" alt="${demo.title}" loading="lazy" />`;
+        }
+        return `<div slot="thumbnail" class="card-thumbnail card-thumbnail--placeholder">
+                  <calcite-icon icon="${demo.icon ?? "map"}" scale="l"></calcite-icon>
+                </div>`;
+      }
+
+      function card(demo) {
+        const tags = (demo.tags ?? [])
+          .map((t) => `<calcite-chip scale="s" appearance="outline-fill">${t}</calcite-chip>`)
+          .join("");
+        return `
+          <calcite-card>
+            ${thumbnail(demo)}
+            <span slot="heading">${demo.title}</span>
+            <span slot="description">${demo.description ?? ""}</span>
+            <div slot="footer-start" class="card-tags">${tags}</div>
+            <calcite-button
+              slot="footer-end"
+              href="${demo.url}"
+              target="_blank"
+              rel="noopener"
+              icon-end="launch"
+              appearance="outline-fill"
+              scale="s"
+            >Open demo</calcite-button>
+          </calcite-card>`;
+      }
+
+      function render() {
+        const visible = demos.filter(matches);
+        grid.innerHTML = visible.length
+          ? visible.map(card).join("")
+          : `<div class="empty-state">
+               <calcite-icon icon="search" scale="l"></calcite-icon>
+               <p>No demos match your filter.</p>
+             </div>`;
+      }
+
+      function renderTags() {
+        allTags().forEach((tag) => {
+          const chip = document.createElement("calcite-chip");
+          chip.value = tag;
+          chip.textContent = tag;
+          tagFilter.append(chip);
+        });
+        document.getElementById("stat-tags").textContent = allTags().length;
+      }
+
+      filter.addEventListener("calciteFilterChange", (e) => {
+        query = e.target.value ?? "";
+        render();
+      });
+
+      tagFilter.addEventListener("calciteChipGroupSelect", (e) => {
+        activeTag = e.target.selectedItems[0]?.value ?? "";
+        render();
+      });
+
+      function applyMode(mode) {
+        document.body.classList.remove("calcite-mode-auto", "calcite-mode-light", "calcite-mode-dark");
+        document.body.classList.add(`calcite-mode-${mode}`);
+        modeToggle.icon = mode === "dark" ? "moon" : "brightness";
+      }
+
+      modeToggle.addEventListener("click", () => {
+        const isDark =
+          document.body.classList.contains("calcite-mode-dark") ||
+          (document.body.classList.contains("calcite-mode-auto") &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches);
+        const next = isDark ? "light" : "dark";
+        applyMode(next);
+        localStorage.setItem("color-mode", next);
+      });
+
+      const savedMode = localStorage.getItem("color-mode");
+      if (savedMode === "light" || savedMode === "dark") {
+        applyMode(savedMode);
+      }
+
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("stat-demos").textContent = demos.length;
+      renderTags();
+      render();
+    </script>
+  </body>
+</html>
